@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ResearchPulse</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>ResearchPulse</h1>
+    <p class="tagline">Q1-journal evidence with verified, non-hallucinated citations — for Vietnam/SEA agricultural &amp; health policy research.</p>
+    <nav><a href="/run-digest">Run proactive digest (Mode B) &rarr;</a></nav>
+  </header>
+
+  <main>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form action="/research" method="post">
+      <label for="question">Research question</label>
+      <textarea id="question" name="question" rows="3" placeholder="e.g. What is the impact of agricultural subsidies on poverty reduction in the Mekong Delta?" required></textarea>
+      <button type="submit">Find verified evidence</button>
+    </form>
+    <p class="note">Search may take 30-60s: discovery &rarr; extraction &rarr; 4-layer verification &rarr; critique.</p>
+  </main>
+</body>
+</html>

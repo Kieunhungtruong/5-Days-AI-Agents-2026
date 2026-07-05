@@ -1,0 +1,94 @@
+:root {
+  --ink: #1f2933;
+  --dim: #6b7280;
+  --accent: #0f6b52;
+  --border: #dfe3e6;
+  --bg: #fbfaf7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  line-height: 1.5;
+}
+
+header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+
+header h1 { margin: 0 0 0.25rem; color: var(--accent); }
+.tagline { color: var(--dim); margin: 0 0 0.75rem; max-width: 60ch; }
+nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 640px; }
+label { font-weight: 600; }
+textarea {
+  font: inherit;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+button, .button {
+  align-self: flex-start;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .button:hover { opacity: 0.9; }
+
+.note, .meta, .dim { color: var(--dim); font-size: 0.9rem; }
+.error { color: #b3261e; font-weight: 600; }
+.question { font-size: 1.1rem; font-weight: 600; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 2rem;
+}
+th, td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th { background: #f0efe9; }
+.snippet { font-style: italic; color: var(--dim); }
+
+.critique {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  white-space: pre-wrap;
+}
+
+ul.unverified { list-style: none; padding: 0; }
+ul.unverified li {
+  background: #fff6f0;
+  border: 1px solid #f0d9c6;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.6rem;
+}
+.reason { color: #a15c00; font-size: 0.9rem; }

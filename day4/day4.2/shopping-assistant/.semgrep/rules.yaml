@@ -1,0 +1,16 @@
+rules:
+  - id: hardcoded-google-api-key
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Hardcoded Google API key detected. API keys must never be committed to
+      source control - load them from environment variables or a secret
+      manager (e.g. Google Secret Manager) instead.
+    metadata:
+      category: security
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+      owasp: "A07:2021 - Identification and Authentication Failures"
+      references:
+        - https://cloud.google.com/docs/authentication/api-keys
+    patterns:
+      - pattern-regex: AIzaSy[A-Za-z0-9_\-]*

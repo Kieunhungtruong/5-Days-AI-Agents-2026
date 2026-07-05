@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ResearchPulse — Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>ResearchPulse</h1>
+    <nav><a href="/">&larr; New question</a></nav>
+  </header>
+
+  <main>
+    <h2>Question</h2>
+    <p class="question">{{ report.question }}</p>
+    <p class="meta">Scanned {{ papers_scanned }} candidate papers. {{ report.verified|length }} verified claim(s), {{ report.unverified|length }} rejected/unverified.</p>
+    <p><a href="/export-docx" class="button">Export as Word (.docx)</a></p>
+
+    <h2>Verified Evidence</h2>
+    {% if report.verified %}
+    <table>
+      <thead>
+        <tr><th>Claim</th><th>Source</th><th>DOI</th><th>Snippet</th><th>Relevance</th></tr>
+      </thead>
+      <tbody>
+        {% for item in report.verified %}
+        <tr>
+          <td>{{ item.claim }}</td>
+          <td>{{ item.paper.title }}<br><span class="dim">{{ item.paper.journal }}, {{ item.paper.year }}</span></td>
+          <td>{% if item.paper.doi %}<a href="{{ item.paper.doi }}" target="_blank">{{ item.paper.doi }}</a>{% else %}(no DOI){% endif %}</td>
+          <td class="snippet">&ldquo;{{ item.source_snippet }}&rdquo;</td>
+          <td>{{ item.relevance }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No claims passed all 4 verification layers for this question.</p>
+    {% endif %}
+
+    <h2>Critique Notes</h2>
+    <div class="critique">{{ report.critique }}</div>
+
+    <h2>Unverified / Rejected</h2>
+    {% if report.unverified %}
+    <ul class="unverified">
+      {% for item in report.unverified %}
+      <li>
+        <strong>{{ item.claim }}</strong><br>
+        <span class="dim">{{ item.paper.title }} ({{ item.paper.journal }}, {{ item.paper.year }})</span><br>
+        <span class="reason">Reason: {{ item.rejection_reason }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>None.</p>
+    {% endif %}
+  </main>
+</body>
+</html>

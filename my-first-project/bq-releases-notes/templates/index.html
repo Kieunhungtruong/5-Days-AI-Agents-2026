@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes Dashboard</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-wrapper">
+                    <i class="fa-solid fa-database logo-icon"></i>
+                </div>
+                <div class="header-title-group">
+                    <h1>BigQuery Release Notes</h1>
+                    <p class="subtitle">Stay updated with the latest features, improvements, and deprecations in Google Cloud BigQuery.</p>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <i class="fa-solid fa-arrows-rotate refresh-icon" id="refresh-icon"></i>
+                    <span>Refresh Feed</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Status Indicator / Toast Alert -->
+        <div id="status-banner" class="status-banner hidden">
+            <span class="status-message"></span>
+            <button id="close-status-btn" class="close-btn">&times;</button>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Updates</button>
+                <button class="filter-btn" data-filter="Feature"><span class="badge badge-feature"></span> Features</button>
+                <button class="filter-btn" data-filter="Changed"><span class="badge badge-changed"></span> Changes</button>
+                <button class="filter-btn" data-filter="Fixed"><span class="badge badge-fixed"></span> Fixes</button>
+                <button class="filter-btn" data-filter="Deprecated"><span class="badge badge-deprecated"></span> Deprecated</button>
+            </div>
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search release notes...">
+            </div>
+        </div>
+
+        <!-- Release Notes Container -->
+        <main class="notes-wrapper">
+            <!-- Skeleton Loader Cards (visible while loading) -->
+            <div id="skeleton-loader" class="notes-grid">
+                <!-- 3 pulsing skeleton cards -->
+                <div class="card skeleton-card">
+                    <div class="skeleton skeleton-badge"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-date"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-button"></div>
+                </div>
+                <div class="card skeleton-card">
+                    <div class="skeleton skeleton-badge"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-date"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-button"></div>
+                </div>
+                <div class="card skeleton-card">
+                    <div class="skeleton skeleton-badge"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-date"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-button"></div>
+                </div>
+            </div>
+
+            <!-- Real Notes List (initially empty) -->
+            <div id="notes-list" class="notes-grid hidden">
+                <!-- Programmatically populated -->
+            </div>
+
+            <!-- Empty / Error state -->
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon-wrapper">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <h3>No release notes found</h3>
+                <p>We couldn't retrieve any release notes at this time. Try refreshing the page or checking your connection.</p>
+                <button id="retry-btn" class="btn btn-secondary">Try Again</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Twitter Composer Modal (Glassmorphism Modal) -->
+    <div id="tweet-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <i class="fa-brands fa-x-twitter twitter-icon"></i>
+                    <h2>Compose Tweet</h2>
+                </div>
+                <button id="close-modal-btn" class="close-modal-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="selected-note-preview">
+                    <span id="preview-badge" class="badge">Feature</span>
+                    <h3 id="preview-note-title">Release note title here</h3>
+                    <p id="preview-note-date">June 25, 2026</p>
+                </div>
+
+                <div class="composer-container">
+                    <label for="tweet-textarea">Customize Draft:</label>
+                    <textarea id="tweet-textarea" rows="5" maxlength="280"></textarea>
+                    
+                    <div class="composer-footer">
+                        <div class="char-counter">
+                            <span id="char-count">0</span> / 280 characters
+                        </div>
+                        <div class="composer-tips">
+                            <i class="fa-solid fa-lightbulb"></i> Auto-includes release link
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="cancel-tweet-btn" class="btn btn-secondary">Cancel</button>
+                <button id="submit-tweet-btn" class="btn btn-twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <span>Share on X</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer-bar">
+        <p>Built with <i class="fa-solid fa-heart heart-icon"></i> using Flask, HTML5, Vanilla CSS, and JavaScript.</p>
+        <p class="feed-info">Source: <a href="https://docs.cloud.google.com/feeds/bigquery-release-notes.xml" target="_blank">BigQuery XML Feed</a></p>
+    </footer>
+
+    <!-- Main JavaScript App -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

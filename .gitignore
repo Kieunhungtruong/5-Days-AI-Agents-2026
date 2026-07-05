@@ -1,0 +1,114 @@
+# ─── Backed-up nested .git dirs (preserved locally, never pushed) ─────────────
+.git-backup/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+nosetests.xml
+
+# MyPy / type checkers
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Ruff cache
+.ruff_cache/
+
+# ─── Environment & Secrets ────────────────────────────────────────────────────
+# NEVER commit real API keys or secrets!
+.env
+.env.local
+.env.*.local
+*.env
+secrets.json
+config.local.*
+service_account*.json
+credentials*.json
+*_key.json
+*.pem
+*.p12
+
+# ─── Web / Node ───────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+out/
+
+# ─── OS Files ─────────────────────────────────────────────────────────────────
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.fuse_hidden*
+.nfs*
+
+# ─── Editors & IDEs ───────────────────────────────────────────────────────────
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.iml
+*.swp
+*.swo
+
+# ─── Logs & Temp ──────────────────────────────────────────────────────────────
+*.log
+logs/
+tmp/
+temp/
+scratch/
+
+# ─── Google ADK / Agents CLI ──────────────────────────────────────────────────
+# Keep agent configs but not sensitive deployment state
+.google-agents-cli/state/
+
+# ─── Large lock files (optional - uncomment to exclude) ───────────────────────
+# uv.lock
+# poetry.lock

@@ -1,0 +1,43 @@
+# Pre-commit configuration for shopping-assistant.
+#
+# All hooks are declared as `repo: local` so nothing needs to be cloned from
+# an external hooks repository at commit time. Hooks are scoped to Python
+# files under this project directory only.
+#
+# NOTE: the Git repository root is one level above this directory. Install
+# with an explicit --config pointing at this file, run from the repo root:
+#   pre-commit install --config shopping-assistant/.pre-commit-config.yaml
+
+repos:
+  - repo: local
+    hooks:
+      - id: end-of-file-fixer
+        name: end-of-file-fixer
+        description: Ensures files end with a single newline.
+        entry: end-of-file-fixer
+        language: python
+        additional_dependencies: ["pre-commit-hooks==4.6.0"]
+        types: [python]
+        files: ^shopping-assistant/
+        exclude: ^shopping-assistant/\.venv/
+
+      - id: trailing-whitespace
+        name: trailing-whitespace
+        description: Trims trailing whitespace.
+        entry: trailing-whitespace-fixer
+        language: python
+        additional_dependencies: ["pre-commit-hooks==4.6.0"]
+        types: [python]
+        files: ^shopping-assistant/
+        exclude: ^shopping-assistant/\.venv/
+
+      - id: semgrep-security-scan
+        name: semgrep security scan
+        description: >-
+          Fails the commit if Semgrep finds a match against our custom
+          security rules (e.g. hardcoded Google API keys).
+        entry: semgrep --config shopping-assistant/.semgrep/rules.yaml --error
+        language: system
+        types: [python]
+        files: ^shopping-assistant/
+        exclude: ^shopping-assistant/\.venv/

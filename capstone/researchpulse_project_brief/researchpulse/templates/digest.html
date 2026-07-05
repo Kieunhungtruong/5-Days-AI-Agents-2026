@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ResearchPulse — Digest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>ResearchPulse — Proactive Digest</h1>
+    <nav><a href="/">&larr; Back</a></nav>
+  </header>
+  <main>
+    <h2>What's new</h2>
+    <div class="critique">{{ digest.summary }}</div>
+
+    <h2>New items ({{ digest.new_items|length }})</h2>
+    {% if digest.new_items %}
+    <ul>
+      {% for item in digest.new_items %}
+      <li>
+        <strong>{{ item.title }}</strong> — <span class="dim">{{ item.journal }}{% if item.year %}, {{ item.year }}{% endif %}</span>
+        {% if item.oa_url %}<br><a href="{{ item.oa_url }}" target="_blank">{{ item.oa_url }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No new items since last run.</p>
+    {% endif %}
+    <form action="/run-digest" method="post"><button type="submit">Re-run digest</button></form>
+  </main>
+</body>
+</html>
